@@ -26,6 +26,9 @@ export const opinlyConfig: OpinlyConfig = {
   tagPrefix: sdkConfig.tagPrefix,
 }
 
+/** The CDN address of this site's Opinly images, for the image optimiser. Set in next.config.ts. */
+export const opinlyCdn = process.env.OPINLY_CDN_BASE || opinlyConfig.imagesPrefix
+
 export const journalPath = opinlyConfig.blogPrefix || '/journal'
 export const categoryPrefix = opinlyConfig.categoryPrefix ?? 'category'
 export const authorPrefix = opinlyConfig.authorPrefix ?? 'authors'

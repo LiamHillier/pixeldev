@@ -18,11 +18,19 @@ const opinly = {
   siteUrl: 'https://pixeldev.com.au',
 }
 
+// The image optimiser fetches Opinly images from the CDN itself. It can't use `imagesPath`: it
+// requests same-site paths with no User-Agent header, and the CDN answers those with a 403.
+const opinlyCdn = `https://cdn.opinly.ai/${opinly.cdnNamespace}`
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: path.resolve(dirname, '../../'),
+  env: { OPINLY_CDN_BASE: opinlyCdn },
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: `${opinly.imagesPath}/**` }],
+    localPatterns: [{ pathname: '/api/media/file/**' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'cdn.opinly.ai', pathname: `/${opinly.cdnNamespace}/**` },
+    ],
   },
   turbopack: {
     root: path.resolve(dirname, '../../'),

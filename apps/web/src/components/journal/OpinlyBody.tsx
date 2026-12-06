@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { OpinlyContent } from '@opinly/react'
 import { imageUrl, type OpinlyNode } from '@opinly/shared'
 import { proseClass } from '@/components/RichText'
-import { opinlyConfig } from '@/lib/opinly'
+import { opinlyCdn, opinlyConfig } from '@/lib/opinly'
 import { cx } from '@/lib/utils'
 
 const host = new URL(opinlyConfig.siteUrl ?? 'https://pixeldev.com.au').host.replace(/^www\./, '')
@@ -27,7 +27,11 @@ function localLinks(node: OpinlyNode): OpinlyNode {
   }
 }
 
-/** An image from the Opinly CDN, filling its (relative, sized) parent. */
+/**
+ * An image from the Opinly CDN, resized by Next and filling its (relative, sized) parent. The source
+ * is the CDN address, not the path on this site, because the optimiser can't fetch that one (see
+ * next.config.ts). Visitors still load it from this site, through /_next/image.
+ */
 export function OpinlyImage({
   fileKey,
   alt,
@@ -43,7 +47,7 @@ export function OpinlyImage({
 }) {
   return (
     <Image
-      src={imageUrl(fileKey, opinlyConfig)}
+      src={imageUrl(fileKey, { ...opinlyConfig, imagesPrefix: opinlyCdn })}
       alt={alt}
       fill
       sizes={sizes}
