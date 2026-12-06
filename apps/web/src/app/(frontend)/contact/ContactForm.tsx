@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useOpinly } from '@opinly/next/pixel'
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowDot } from '@/components/ui'
 import { cx } from '@/lib/utils'
@@ -55,6 +56,8 @@ export function ContactForm({ submitLabel, submitNote, successHeading, successBo
   const wrap = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
+  const opinly = useOpinly()
+  const reported = useRef(false)
 
   const path = formPaths.find((p) => p.id === intent) ?? null
   const current = path && step > 0 ? path.steps[step - 1] : null
@@ -70,6 +73,18 @@ export function ContactForm({ submitLabel, submitNote, successHeading, successBo
     if (top < 96) wrap.current?.scrollIntoView({ block: 'start' })
     heading.current?.focus({ preventScroll: true })
   }, [step])
+
+  // Once an enquiry is saved, tell Opinly who sent it and count the lead. The server reports the
+  // same lead under the same id, so the two merge. Calls made before the pixel loads are queued.
+  const leadId = state.status === 'sent' ? state.leadId : undefined
+  const need = state.status === 'sent' ? state.need : undefined
+  useEffect(() => {
+    if (!leadId || reported.current) return
+    reported.current = true
+    const email = values.email
+    if (typeof email === 'string' && email) opinly.identify({ email })
+    opinly.track('generate_lead', { form: 'contact', need }, { externalEventId: leadId })
+  }, [leadId, need, opinly, values.email])
 
   if (state.status === 'sent') {
     return (
@@ -111,6 +126,7 @@ export function ContactForm({ submitLabel, submitNote, successHeading, successBo
     const data = new FormData()
     data.set('intent', path.id)
     data.set('website', String(new FormData(e.currentTarget).get('website') ?? ''))
+    data.set('opinlyAnonId', opinly.getAnonId() ?? '')
     for (const f of path.steps.flatMap((s) => s.fields)) {
       const v = values[f.name]
       if (Array.isArray(v)) v.forEach((item) => data.append(f.name, item))
@@ -122,7 +138,14 @@ export function ContactForm({ submitLabel, submitNote, successHeading, successBo
 
   return (
     <div ref={wrap} className="scroll-mt-24">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-9">
+      {/* Opinly's pixel counts every form submit. Only the last screen sends an enquiry, so the
+          screens before it are hidden from the pixel. */}
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="flex flex-col gap-9"
+        {...(isLast ? {} : { 'data-opinly-no-capture': '' })}
+      >
         <div className="flex flex-col gap-4">
           {total ? (
             <div className="flex items-center gap-4">
@@ -278,8 +301,11 @@ function Text({
   error?: string
   onChange: (value: string) => void
 }) {
+  // The pixel would otherwise read an email address as it's typed. We only pass it on once the
+  // enquiry is actually sent (see the effect in ContactForm).
+  const noCapture = field.type === 'email' ? { 'data-opinly-no-capture': '' } : {}
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" {...noCapture}>
       <label htmlFor={field.name} className={labelCls}>
         {field.label}
       </label>

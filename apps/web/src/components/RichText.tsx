@@ -34,6 +34,22 @@ const ruledConverters: JSXConvertersFunction = (args) => {
 }
 
 /**
+ * Classes for a `variant` body, on top of `prose-pd`. Shared with the Opinly article body, which
+ * renders the same markup from a different source.
+ */
+export function proseClass(variant?: 'article' | 'case', className?: string): string {
+  return cx(
+    'prose-pd',
+    // `.prose-pd` is unlayered CSS, so these overrides need `!` to win over it.
+    variant &&
+      '[&_ol.ruled]:[counter-reset:pd-list_px]! [&_ol.ruled>li]:pr-12! [&_ol.ruled>li]:grid-cols-[24px_1fr]! [&_ol.ruled>li]:gap-5!',
+    variant === 'article' && '[&_a]:text-accent! [&_a]:underline-offset-4! [&_a:hover]:text-ink!',
+    variant === 'case' && 'leading-[1.6]!',
+    className,
+  )
+}
+
+/**
  * `variant`:
  *   default   legal pages and anything else: the plain `prose-pd` body.
  *   article   journal articles: teal underlined links, ruled numbered lists.
@@ -53,16 +69,7 @@ export function RichText({
     <LexicalRichText
       data={data}
       converters={variant ? ruledConverters : converters}
-      className={cx(
-        'prose-pd',
-        // `.prose-pd` is unlayered CSS, so these overrides need `!` to win over it.
-        variant &&
-          '[&_ol.ruled]:[counter-reset:pd-list_px]! [&_ol.ruled>li]:pr-12! [&_ol.ruled>li]:grid-cols-[24px_1fr]! [&_ol.ruled>li]:gap-5!',
-        variant === 'article' &&
-          '[&_a]:text-accent! [&_a]:underline-offset-4! [&_a:hover]:text-ink!',
-        variant === 'case' && 'leading-[1.6]!',
-        className,
-      )}
+      className={proseClass(variant, className)}
     />
   )
 }

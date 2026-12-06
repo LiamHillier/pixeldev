@@ -1,3 +1,4 @@
+import { withOpinlyConfig } from '@opinly/next'
 import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 import path from 'path'
@@ -5,15 +6,36 @@ import { fileURLToPath } from 'url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+// Opinly publishes the journal. Its post images are requested from `imagesPath` on this domain and
+// rewritten to the Opinly CDN.
+const opinly = {
+  blogPath: '/journal',
+  imagesPath: '/journal-images',
+  companyName: 'Pixeldev',
+  cdnNamespace: '1U_wBxF5GA3ygbLYuCGDv',
+  // Always the live address, never localhost: Opinly stores the first address it is told and uses it
+  // for canonical URLs.
+  siteUrl: 'https://pixeldev.com.au',
+}
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: path.resolve(dirname, '../../'),
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }],
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: `${opinly.imagesPath}/**` }],
   },
   turbopack: {
     root: path.resolve(dirname, '../../'),
   },
+  // Topics used to be a filter on the index (`/journal?topic=hosting`); they are pages now.
+  redirects: async () => [
+    {
+      source: '/journal',
+      has: [{ type: 'query', key: 'topic', value: '(?<topic>[a-z0-9-]+)' }],
+      destination: '/journal/category/:topic',
+      permanent: true,
+    },
+  ],
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
@@ -24,4 +46,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+export default withPayload(withOpinlyConfig(opinly)(nextConfig), { devBundleServerPackages: false })

@@ -17,6 +17,10 @@
     "sync:copy": "cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/sync-copy.ts"
   },
   "dependencies": {
+    "@opinly/backend": "1.10.1",
+    "@opinly/next": "1.10.1",
+    "@opinly/react": "1.10.1",
+    "@opinly/shared": "1.10.1",
     "@payloadcms/db-sqlite": "3.90.2",
     "@payloadcms/next": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
@@ -27,7 +31,8 @@
     "payload": "3.90.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "svix": "^2.11.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

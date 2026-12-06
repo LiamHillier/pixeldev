@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Funnel_Display, Funnel_Sans } from 'next/font/google'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
@@ -25,6 +26,11 @@ const funnelSans = Funnel_Sans({
   weight: ['400', '500'],
   display: 'swap',
 })
+
+// Opinly's analytics pixel: page views, where visitors came from, and enquiries. The key is a
+// publishable one that can only write events. Left out of dev so local visits aren't counted.
+const opinlyPixelKey = 'pk-vp1oSZ9iQ4R5Sx_Z8v9Dw58vSndJN61BfOKQ6Ul'
+const trackVisits = process.env.NODE_ENV === 'production'
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
@@ -54,6 +60,14 @@ export default async function FrontendLayout({ children }: { children: ReactNode
           </Container>
           <Footer site={site} services={services} />
         </div>
+        {trackVisits ? (
+          <Script
+            id="opinly-pixel"
+            strategy="afterInteractive"
+            src="https://static.opinly.ai/p.js"
+            data-key={opinlyPixelKey}
+          />
+        ) : null}
       </body>
     </html>
   )

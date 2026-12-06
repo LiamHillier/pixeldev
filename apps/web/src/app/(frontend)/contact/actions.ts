@@ -1,9 +1,16 @@
 'use server'
 
+import { randomUUID } from 'node:crypto'
+import { after } from 'next/server'
+import { opinly, opinlyTracking } from '@/lib/opinly'
 import { getPayloadClient } from '@/lib/payload'
 import { fieldError, formPaths, otherName, type FormField } from './form-config'
 
-export type EnquiryState = { status: 'idle' } | { status: 'sent' } | { status: 'error'; message: string }
+export type EnquiryState =
+  | { status: 'idle' }
+  /** `leadId` names the enquiry in analytics. It's absent when the honeypot swallowed a bot. */
+  | { status: 'sent'; leadId?: string; need?: string }
+  | { status: 'error'; message: string }
 
 const MAX = { short: 200, long: 5000 }
 
@@ -43,7 +50,7 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
 
   try {
     const payload = await getPayloadClient()
-    await payload.create({
+    const enquiry = await payload.create({
       collection: 'enquiries',
       data: {
         name: stored.name,
@@ -56,7 +63,26 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
         answers,
       },
     })
-    return { status: 'sent' }
+
+    // Record the lead with Opinly from the server too, where an ad blocker can't drop it. The
+    // browser sends the same event with the same id and the two merge into one. The visitor's
+    // anonymous id (or, failing that, their email, which Opinly stores only as a hash) ties the
+    // lead to the visit that brought them here. Runs after the response, and never fails the form.
+    // The id carries a random part so an enquiry on another copy of the site can never share it.
+    const leadId = `enquiry-${enquiry.id}-${randomUUID().slice(0, 8)}`
+    const anonId = text(form, 'opinlyAnonId', 100) || undefined
+    if (opinlyTracking()) {
+      after(() =>
+        opinly()
+          .track('generate_lead', { form: 'contact', need: path.label }, {
+            externalEventId: leadId,
+            anonId,
+            email: stored.email,
+          })
+          .catch((err) => console.error('opinly: lead event failed', err)),
+      )
+    }
+    return { status: 'sent', leadId, need: path.label }
   } catch (err) {
     console.error('enquiry failed', err)
     return { status: 'error', message: 'Something went wrong sending that. Email us directly instead.' }

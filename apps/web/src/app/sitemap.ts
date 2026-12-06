@@ -1,11 +1,20 @@
 import type { MetadataRoute } from 'next'
+import { buildSitemapEntries } from '@opinly/shared'
 import { getPosts, getServices, getWork } from '@/lib/data'
+import { getEntries } from '@/lib/journal'
+import { getOpinlyRoutes, journalPath, opinlyConfig } from '@/lib/opinly'
 import { absoluteUrl } from '@/lib/seo'
 
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [services, work, posts] = await Promise.all([getServices(), getWork(), getPosts()])
+  const [services, work, posts, entries, routes] = await Promise.all([
+    getServices(),
+    getWork(),
+    getPosts(),
+    getEntries(),
+    getOpinlyRoutes(),
+  ])
   const page = (
     path: string,
     priority: number,
@@ -15,7 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: lastModified ? new Date(lastModified) : undefined,
     priority,
   })
-  const latestPost = posts[0]?.updatedAt
+  const latestPost = entries.map((e) => e.updatedAt ?? '').sort().at(-1)
+  // Opinly's posts and its topic, tag and author archives. The index is listed below, and a post
+  // written in the admin wins a slug clash, so both are left out here.
+  const own = new Set(posts.map((p) => p.slug))
+  const opinly = buildSitemapEntries(
+    routes.filter((r) => r.type !== 'home' && !(r.type === 'post' && own.has(r.slug))),
+    opinlyConfig,
+  )
 
   return [
     page('/', 1),
@@ -29,10 +45,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((w) => page(`/work/${w.slug}`, 0.7, w.updatedAt)),
     page('/about', 0.6),
     page('/contact', 0.8),
-    page('/journal', 0.6, latestPost),
+    page(journalPath, 0.6, latestPost),
     ...posts
       .filter((p) => !p.seo?.noIndex)
-      .map((p) => page(`/journal/${p.slug}`, 0.5, p.updatedAt)),
+      .map((p) => page(`${journalPath}/${p.slug}`, 0.5, p.updatedAt)),
+    ...opinly.map((e) => ({ url: e.url, lastModified: new Date(e.lastModified), priority: 0.5 })),
     page('/privacy', 0.2),
     page('/terms', 0.2),
   ]

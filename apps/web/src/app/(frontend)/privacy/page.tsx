@@ -5,7 +5,7 @@ import { getSite } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 
 const intro =
-  'What this site collects, why, where it’s kept and how to get it changed or deleted. The short version: only what you send us through the contact form, used only to reply to you.'
+  'What this site collects, why, where it’s kept and how to get it changed or deleted. The short version: what you send us through the contact form, used only to reply to you, and cookie-free statistics on how the site is used.'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ path: '/privacy', title: 'Privacy policy', description: intro })
@@ -44,19 +44,43 @@ export default async function PrivacyPage() {
             (IP address, browser type, the page requested and the time). They’re used to keep the
             site running and secure, and aren’t used to identify you.
           </p>
+          <p>
+            We also record how the site is used: which pages are viewed and where a visit came
+            from. What that covers is set out under “Analytics, and no cookies” below.
+          </p>
           <p>That’s it. We don’t buy lists, and we don’t collect anything about you from elsewhere.</p>
         </>
       ),
     },
     {
-      heading: 'No tracking, no cookies',
+      heading: 'Analytics, and no cookies',
       body: (
-        <p>
-          This site doesn’t use analytics, advertising pixels, social media embeds or tracking
-          cookies. Fonts are served from this site rather than a third party, so visiting a page
-          doesn’t tell anyone else you were here. The only cookie the site ever sets is a login
-          cookie for the content admin, which only we use.
-        </p>
+        <>
+          <p>
+            We use Opinly, the service that publishes our journal, to see which pages and articles
+            people read and which of them lead to an enquiry. Its script gives your browser a
+            random ID, kept in your browser’s own storage rather than in a cookie, and records:
+          </p>
+          <ul>
+            <li>the pages you view, how long you spend on them and how far you scroll;</li>
+            <li>the links and buttons you click;</li>
+            <li>that a form was sent and the names of its fields, but not what you typed;</li>
+            <li>the site, search engine or campaign that brought you here;</li>
+            <li>your browser’s language, time zone and screen size, and your country.</li>
+          </ul>
+          <p>
+            Your IP address is used to work out the country and isn’t stored. If you send us an
+            enquiry through the contact form, we also pass Opinly your email address, so the
+            enquiry can be matched to the visit that led to it. Opinly keeps a one-way hash of the
+            address, not the address itself. Nothing else you type into the form is shared with it.
+          </p>
+          <p>
+            The site doesn’t use advertising pixels, social media embeds or tracking cookies, and
+            fonts are served from this site rather than a third party. The only cookie the site
+            ever sets is a login cookie for the content admin, which only we use. Clearing this
+            site’s data in your browser removes the ID.
+          </p>
+        </>
       ),
     },
     {
@@ -69,6 +93,10 @@ export default async function PrivacyPage() {
             <li>prepare a quote or proposal if you ask for one;</li>
             <li>keep a record of our conversation if we end up working together.</li>
           </ul>
+          <p>
+            We use the visit statistics to see which pages and articles are useful and which lead
+            to enquiries, so we know what to write and what to fix.
+          </p>
           <p>
             We won’t add you to a mailing list, send you marketing, or sell, rent or trade your
             details. Ever.
@@ -86,6 +114,10 @@ export default async function PrivacyPage() {
             service. Postmark processes email in the United States, so the contents of your
             enquiry pass through servers there on the way to our inbox. Postmark has its own
             security and privacy commitments, and only handles the message to deliver it.
+          </p>
+          <p>
+            Opinly receives the visit statistics and the hashed email address described under
+            “Analytics, and no cookies” above, and nothing else from your enquiry.
           </p>
           <p>We’d only disclose your information to anyone else if the law required us to.</p>
         </>
@@ -157,7 +189,7 @@ export default async function PrivacyPage() {
       title="Privacy policy"
       heading="Privacy policy"
       intro={intro}
-      updated="27 November 2026"
+      updated="6 December 2026"
       sections={sections}
     />
   )

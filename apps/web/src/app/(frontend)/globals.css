@@ -186,6 +186,13 @@
 .prose-pd th {
   @apply py-3 pr-6 border-t border-rule align-top text-left;
 }
+/* Opinly article bodies wrap list text in paragraphs: keep it all in the text column, beside the marker. */
+.opinly-body li > * {
+  grid-column: 2;
+}
+.opinly-body th {
+  @apply font-medium text-ink;
+}
 
 /* ---------------------------------------------------------------------------------------------
  * Motion and detail layer, ported from the Inline design canvas ("pxm").

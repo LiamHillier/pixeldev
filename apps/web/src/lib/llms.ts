@@ -1,4 +1,5 @@
 import { getAboutPage, getContactPage, getPosts, getServices, getSite, getWork } from './data'
+import { getEntries } from './journal'
 import { toMarkdown } from './lexical'
 import { absoluteUrl, areasServed, clip, locationFaq } from './seo'
 import { formatDate, topicName } from './utils'
@@ -20,7 +21,7 @@ export async function buildLlmsTxt(): Promise<string> {
     getSite(),
     getServices(),
     getWork(),
-    getPosts(),
+    getEntries(),
   ])
   const caseStudies = work.filter((w) => w.caseStudy?.enabled && !w.seo?.noIndex)
   const products = work.filter((w) => w.kind === 'product')
@@ -84,9 +85,7 @@ export async function buildLlmsTxt(): Promise<string> {
           posts
             .map(
               (p) =>
-                `- [${p.title}](${absoluteUrl(`/journal/${p.slug}`)}): ${line(
-                  clip(p.excerpt, 200),
-                )}`,
+                `- [${p.title}](${absoluteUrl(p.href)}): ${line(clip(p.excerpt, 200))}`,
             )
             .join('\n'),
         ]

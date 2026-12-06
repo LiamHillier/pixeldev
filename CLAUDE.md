@@ -4,6 +4,15 @@
 
 `apps/web` is pixeldev.com.au: Next.js App Router plus Payload CMS on SQLite. Pages are statically rendered with ISR (`revalidate = 60`).
 
+## Journal (Opinly)
+
+`/journal` merges two sources: posts from Opinly (most of them) and the `posts` collection in Payload. A Payload post wins a slug clash. `src/lib/journal.ts` matches a URL to a page; `src/lib/opinly.ts` holds the client.
+
+- `OPINLY_API_KEY` is read at runtime. Without it the journal shows Payload posts only, and nothing errors. The image build has no key, so Opinly pages render on first request after a deploy, not at build.
+- Opinly responses are cached under the tag `opinly`. Opinly's `content.routes-changed` webhook calls `POST /api/opinly`, which drops the tag and the changed pages. It needs `OPINLY_WEBHOOK_SIGNING_SECRET`, and returns 503 without it. If no webhook arrives, the cache refreshes hourly.
+- Both variables must reach the container, not just the server's `.env`.
+- The visit pixel and the `generate_lead` event from the contact form run in production builds only.
+
 ## Deploying
 
 Pushing to `main` deploys nothing: the Dokploy service has autodeploy off and runs an image built on the server. Deploy only when the user asks. Every step below is the deploy; a deploy is done when step 8 passes.
