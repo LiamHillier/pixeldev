@@ -3,6 +3,7 @@
  * their imagery to Media. Safe to re-run: projects are matched by slug and images by filename.
  *
  *   pnpm seed:work
+ *   SEED_WORK=kir,flo pnpm seed:work    only those case studies, leaving the others untouched
  */
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -14,6 +15,7 @@ import { upsertMedia } from './media'
 
 const log = (msg: string) => console.log(`[seed:work] ${msg}`)
 const DIR = join(fileURLToPath(new URL('.', import.meta.url)), 'case-studies')
+const ONLY = (process.env.SEED_WORK ?? '').split(',').map((s) => s.trim()).filter(Boolean)
 
 /** Listing order, home-page featuring and "more work" links. Slugs not in a brief.json are left alone. */
 const LAYOUT: Record<string, { order: number; featured: boolean; moreWork: string[] }> = {
@@ -60,7 +62,11 @@ async function run() {
   const figure = async (slug: string, fig: Fig | undefined) =>
     fig ? { image: await upload(slug, fig), caption: fig.caption ?? null, placeholder: null } : undefined
 
-  const slugs = (await readdir(DIR, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name)
+  const slugs = (await readdir(DIR, { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && (!ONLY.length || ONLY.includes(d.name)))
+    .map((d) => d.name)
+  const missing = ONLY.filter((s) => !slugs.includes(s))
+  if (missing.length) throw new Error(`No case study folder for: ${missing.join(', ')}`)
   const ids: Record<string, number> = {}
 
   for (const dir of slugs) {
@@ -106,9 +112,13 @@ async function run() {
     log(`${found.docs[0] ? 'updated' : 'created'} ${b.slug}`)
   }
 
-  // Second pass, once every project has an id.
+  // Second pass, once every project has an id. A project left out of this run is looked up instead.
+  const idOf = async (slug: string) =>
+    ids[slug] ??
+    (await payload.find({ collection: 'work', where: { slug: { equals: slug } }, limit: 1, depth: 0 }))
+      .docs[0]?.id
   for (const [slug, id] of Object.entries(ids)) {
-    const more = LAYOUT[slug]?.moreWork.map((s) => ids[s]).filter(Boolean)
+    const more = (await Promise.all((LAYOUT[slug]?.moreWork ?? []).map(idOf))).filter(Boolean)
     if (!more?.length) continue
     const doc = await payload.findByID({ collection: 'work', id, depth: 0 })
     await payload.update({ collection: 'work', id, data: { caseStudy: { ...doc.caseStudy, moreWork: more } } })
