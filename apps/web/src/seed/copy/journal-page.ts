@@ -29,6 +29,6 @@ export const journalPageCopy = {
   },
   marquee: {
     label: 'Businesses and brands we’ve built for',
-    items: [{ name: 'TakeShape Adventures' }, { name: 'Bowery' }, { name: 'Test Drive' }],
+    items: [{ name: 'TakeShape Adventures' }, { name: 'Bespoke Investor Onboarding' }, { name: 'Test Drive' }],
   },
 } satisfies Partial<JournalPage>

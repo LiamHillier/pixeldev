@@ -140,18 +140,18 @@ async function seedCollections(payload: P) {
     },
   })
 
-  const bowery = await payload.create({
+  const investorOnboarding = await payload.create({
     collection: 'work',
     data: {
-      title: 'Investor onboarding for Bowery',
-      slug: 'bowery-investor-onboarding',
+      title: 'Bespoke Investor Onboarding',
+      slug: 'investor-onboarding',
       kind: 'client',
       featured: true,
       order: 50,
       category: 'Internal tool, private credit funds',
       summary:
         'An internal onboarding workspace for a private credit fund manager: a signed application in, the AML/KYC checklist worked, and the result filed into their investor register.',
-      image: { image: await shot(payload, 'bowery-investor-onboarding', 'card.png') },
+      image: { image: await shot(payload, 'investor-onboarding', 'card.png') },
       stats: [
         { value: '26', label: 'checklist items worked per case' },
         { value: '833', label: 'automated tests' },
@@ -282,7 +282,7 @@ async function seedCollections(payload: P) {
           },
         ],
       },
-      relatedWork: [bowery.id],
+      relatedWork: [investorOnboarding.id],
       faqs: [
         {
           question: 'Do I need to replace my CRM or accounting system?',
@@ -537,7 +537,7 @@ async function seedCollections(payload: P) {
           },
         ],
       },
-      relatedWork: [takeshape.id, bowery.id],
+      relatedWork: [takeshape.id, investorOnboarding.id],
       faqs: [
         {
           question: 'Should I build custom or buy something off the shelf?',

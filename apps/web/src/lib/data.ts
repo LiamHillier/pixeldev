@@ -128,8 +128,9 @@ export const getTopics = cache(async () => {
 
 /**
  * Names of direct clients, from Work entries of kind "client" (never anonymised ones). Uses the
- * case study's "Client" meta value when the title contains it ("Investor onboarding for Bowery"
- * gives "Bowery"), otherwise the title itself (so a descriptive meta value is never shown).
+ * case study's "Client" meta value when the title contains it ("TakeShape Adventures operations
+ * dashboard" gives "TakeShape Adventures"), otherwise the title itself (so a descriptive meta value
+ * is never shown).
  */
 export const getClientNames = cache(async (): Promise<string[]> => {
   const payload = await getPayloadClient()

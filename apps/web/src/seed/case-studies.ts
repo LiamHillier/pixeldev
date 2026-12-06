@@ -20,9 +20,9 @@ const LAYOUT: Record<string, { order: number; featured: boolean; moreWork: strin
   yawn: { order: 5, featured: true, moreWork: ['takeshape-adventures-crm', 'squaresync-for-woo'] },
   'squaresync-for-woo': { order: 10, featured: true, moreWork: ['yawn', 'vinoshipper-wordpress-plugin'] },
   oncloudwine: { order: 20, featured: false, moreWork: ['squaresync-for-woo', 'vinoshipper-wordpress-plugin'] },
-  'takeshape-adventures-crm': { order: 40, featured: true, moreWork: ['bowery-investor-onboarding', 'kir'] },
-  'bowery-investor-onboarding': { order: 50, featured: true, moreWork: ['kir', 'takeshape-adventures-crm'] },
-  kir: { order: 52, featured: false, moreWork: ['bowery-investor-onboarding', 'takeshape-adventures-crm'] },
+  'takeshape-adventures-crm': { order: 40, featured: true, moreWork: ['investor-onboarding', 'kir'] },
+  'investor-onboarding': { order: 50, featured: true, moreWork: ['kir', 'takeshape-adventures-crm'] },
+  kir: { order: 52, featured: false, moreWork: ['investor-onboarding', 'takeshape-adventures-crm'] },
   flo: { order: 54, featured: false, moreWork: ['takeshape-adventures-crm', 'oncloudwine'] },
   'vinoshipper-wordpress-plugin': { order: 56, featured: false, moreWork: ['squaresync-for-woo', 'oncloudwine'] },
 }

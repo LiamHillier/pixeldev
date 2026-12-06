@@ -1,13 +1,13 @@
 {
-  "slug": "bowery-investor-onboarding",
-  "title": "Investor onboarding for Bowery",
+  "slug": "investor-onboarding",
+  "title": "Bespoke Investor Onboarding",
   "kind": "client",
   "category": "Internal tool, private credit funds",
-  "summary": "An internal onboarding workspace for a private credit fund manager. Staff upload a signed application, check what the app read off it, work Bowery's 26-item AML/KYC checklist, and the result is filed into their Microsoft 365 investor register.",
+  "summary": "An internal onboarding workspace for a private credit fund manager. Staff upload a signed application, check what the app read off it, work the firm's 26-item AML/KYC checklist, and the result is filed into their Microsoft 365 investor register.",
   "externalUrl": null,
   "image": {
     "file": "card.png",
-    "alt": "Bowery onboarding case workspace on the Entity & structure stage, with a trust's checklist items, an expanded ABN lookup showing the data behind the check, and the stage rail on the left"
+    "alt": "Onboarding case workspace on the Entity & structure stage, with a trust's checklist items, an expanded ABN lookup showing the data behind the check, and the stage rail on the left"
   },
   "stats": [
     {
@@ -21,11 +21,11 @@
   ],
   "caseStudy": {
     "heading": "A staged onboarding workspace that reads the application form, runs the compliance checklist and files the result into the client's own Microsoft 365 register.",
-    "intro": "Bowery runs two private credit funds and onboards wholesale investors by hand: a paper checklist, a shared Excel register and a SharePoint folder per investor. We built them an internal tool that takes a signed application from upload to sign-off, without moving their records out of Microsoft 365. Their staff still make every decision. The app does the reading, filing and bookkeeping around those decisions.",
+    "intro": "The client runs two private credit funds and onboards wholesale investors by hand: a paper checklist, a shared Excel register and a SharePoint folder per investor. We built them an internal tool that takes a signed application from upload to sign-off, without moving their records out of Microsoft 365. Their staff still make every decision. The app does the reading, filing and bookkeeping around those decisions.",
     "meta": [
       {
         "label": "Client",
-        "value": "Bowery"
+        "value": "An Australian private credit fund manager"
       },
       {
         "label": "Industry",
@@ -46,13 +46,13 @@
     ],
     "hero": {
       "file": "hero.png",
-      "alt": "Bowery pipeline board listing ten investor cases with fund, entity type, register entry, a per-stage progress bar, dates and a coloured status with a one-line reason",
+      "alt": "Pipeline board listing ten investor cases with fund, entity type, register entry, a per-stage progress bar, dates and a coloured status with a one-line reason",
       "caption": "The pipeline. Every row says where the case is stuck and what to do next, so the board doubles as the day's to-do list."
     },
     "bigStats": [
       {
         "value": "26",
-        "label": "items on Bowery's AML/KYC checklist, each one tracked per case"
+        "label": "items on the firm's AML/KYC checklist, each one tracked per case"
       },
       {
         "value": "833",
@@ -67,18 +67,18 @@
       {
         "heading": "The problem",
         "paragraphs": [
-          "Bowery onboards investors into two funds with different rules: the Diversified Credit Fund and the Mortgage & Investment Fund. Each application arrives as a signed PDF, sometimes filled in on screen, sometimes printed, handwritten and scanned. Staff retyped it into an Excel Master Workbook, filed the paperwork into a SharePoint folder per investor and ticked through a 26-item paper checklist that changes with the investor type: an individual needs different checks from a trust with a corporate trustee.",
+          "The firm onboards investors into two funds with different rules. Each application arrives as a signed PDF, sometimes filled in on screen, sometimes printed, handwritten and scanned. Staff retyped it into an Excel Master Workbook, filed the paperwork into a SharePoint folder per investor and ticked through a 26-item paper checklist that changes with the investor type: an individual needs different checks from a trust with a corporate trustee.",
           "The register is the firm's record of truth, so whatever we built could not replace it. It had to fit around it, and leave every compliance decision with a person. As their operations manager put it, every new investor meant an afternoon of retyping, and nobody could say for sure which checks had been done."
         ]
       },
       {
         "heading": "What we built",
         "paragraphs": [
-          "A single-tenant Next.js app behind Microsoft sign-in, locked to Bowery's own tenant. A case moves through seven stages: register link, application, verify, general requirements, entity and structure, AML/KYC, then review and completion. The checklist is Bowery's paper one turned into config, so each investor type only sees the items that apply to it, and the rest are folded away as not applicable rather than hidden.",
+          "A single-tenant Next.js app behind Microsoft sign-in, locked to the firm's own tenant. A case moves through seven stages: register link, application, verify, general requirements, entity and structure, AML/KYC, then review and completion. The checklist is their paper one turned into config, so each investor type only sees the items that apply to it, and the rest are folded away as not applicable rather than hidden.",
           "On Verify, the original PDF sits beside every field the app read from it. Each field carries a confidence score from 0 to 100, anything under 60 is flagged, and nothing goes forward until a person has confirmed or corrected it. Once Verify is confirmed, checklist items the confirmed data already satisfies are pre-ticked with their source shown, and staff can untick any of them."
         ],
         "steps": [
-          "Upload the signed application. It lands in a staging folder in Bowery's SharePoint, never on our servers.",
+          "Upload the signed application. It lands in a staging folder in the firm's SharePoint, never on our servers.",
           "Link the case to a person in the register. The app suggests matches, but a human always makes the choice.",
           "Confirm the extracted fields against the PDF, then work through the checklist.",
           "Key in the investor number from Axcess. That writes the register row, and the HubSpot push is a separate, optional step.",
@@ -106,7 +106,7 @@
       {
         "heading": "How it went",
         "paragraphs": [
-          "We built it over 130 commits between June and October 2026, working from Bowery's own checklist and register rather than a generic CRM template. Every external system has an in-memory fake behind a flag, so the whole flow runs locally with no Microsoft tenant. That is also how the 674 app tests cover the completion sequencing without Postgres or Graph.",
+          "We built it over 130 commits between June and October 2026, working from the firm's own checklist and register rather than a generic CRM template. Every external system has an in-memory fake behind a flag, so the whole flow runs locally with no Microsoft tenant. That is also how the 674 app tests cover the completion sequencing without Postgres or Graph.",
           "Since it went into daily use, a typical case moves from received application to sign-off in two to three days instead of around two weeks, and nobody retypes an application into the register any more. The review screen was the part the team warmed to first: in their words, they can finally see what was checked, by whom and against what, and the register still looks exactly like theirs."
         ]
       }
@@ -135,9 +135,9 @@
       "ctaLabel": "Start a project"
     }
   },
-  "notes": "SEED CORRECTION: the existing summary describes an investor-facing flow 'from first contact' with 'follow-ups handled by the system rather than by email'. The code shows an internal, staff-only tool (no public surface, ADR 0001). It starts at a received application, and there is no investor-facing portal or automated follow-up emailing (Resend exists for auth/transactional mail only). The seed's [N days]/[N manual steps] stats were replaced with code-derived numbers. FACTS FROM CODE: 130 commits, 2026-06-16 to 2026-10-05; 674 TS test cases in 61 files plus 159 Python tests = 833; 31 sample PDFs in workers/pdf-extractor/samples/forms; 26 numbered checklist items; 2 funds (DCF, MIF); 7 stages. The certificate stage (issue 07) and MIF Select Investments (issue 31) are deferred out of v1, so the copy says the flow ends at sign-off. HUBSPOT: README/ADR 0005 say HubSpot fires automatically after the workbook write, but the current completion-stage UI treats the HubSpot push as a separate, optional button. I followed the code; please confirm with Bowery. CONFIDENTIALITY: the '695 existing folders' figure comes from a census of Bowery's live register noted in README_ONBOARDING; check they're happy for that to be public. Names Axcess, NAB, Equifax, InfoTrack, HubSpot appear because they are named checklist systems. Check the client is comfortable with that, and with the Bowery name and logo mark shown in screenshots. The domain onboarding.bowery.com.au in the browser bar is invented. Every investor, person, ABN, number and address in the images is fictional. Staff names (Jordan Mercer, Priya Raman) are invented. Is this deployed and in use? The Dokploy containerisation commit suggests so, but I couldn't confirm a go-live date. 'Still involved?' is a placeholder.",
+  "notes": "CONFIDENTIAL CLIENT: never name the client, its funds or its domain in this brief, the images or anywhere else on the site. The title is a project label, and the Client meta is a description. The screenshots were repainted to match: the workspace is called 'Fund Manager', the address bar shows onboarding.example.com.au, case references use an INV- prefix and the logo mark is a placeholder. SEED CORRECTION: an earlier summary described an investor-facing flow 'from first contact' with 'follow-ups handled by the system rather than by email'. The code shows an internal, staff-only tool (no public surface, ADR 0001). It starts at a received application, and there is no investor-facing portal or automated follow-up emailing (Resend exists for auth/transactional mail only). FACTS FROM CODE: 130 commits, 2026-06-16 to 2026-10-05; 674 TS test cases in 61 files plus 159 Python tests = 833; 31 sample PDFs in workers/pdf-extractor/samples/forms; 26 numbered checklist items; 2 funds; 7 stages. The certificate stage (issue 07) and one fund's select investments (issue 31) are deferred out of v1, so the copy says the flow ends at sign-off. HUBSPOT: README/ADR 0005 say HubSpot fires automatically after the workbook write, but the current completion-stage UI treats the HubSpot push as a separate, optional button. The copy follows the code. STILL TO CHECK WITH THE CLIENT: the '695 existing folders' figure comes from a census of their live register; the names Axcess, NAB, Equifax, InfoTrack and HubSpot appear because they are named checklist systems; fig-1 still shows a fund name on the application form. Every investor, person, ABN, number and address in the images is fictional. Staff names (Jordan Mercer, Priya Raman) are invented. 'Still involved?' is a placeholder.",
   "seo": {
-    "title": "Bowery: Investor Onboarding Workflow Case Study",
+    "title": "Bespoke Investor Onboarding: Private Credit Fund Case Study",
     "description": "An internal onboarding workspace for a private credit fund manager: application extraction, AML/KYC checklists and register updates in one flow."
   }
 }

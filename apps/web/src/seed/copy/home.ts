@@ -39,8 +39,8 @@ const caseRows = [
       'Six hours of admin back every week, and no more printed manifests or night-before phone calls.',
   },
   {
-    workSlug: 'bowery-investor-onboarding',
-    title: 'Bowery',
+    workSlug: 'investor-onboarding',
+    title: 'Bespoke Investor Onboarding',
     struggle:
       'Onboarding investors meant chasing documents by email and keeping track in a spreadsheet.',
     built:
